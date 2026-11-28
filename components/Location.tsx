@@ -17,7 +17,7 @@ export function Location() {
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-10 border-b border-beige-dark/70 gap-6">
           <div className="max-w-xl">
             <span className="text-xs uppercase tracking-[0.3em] font-sans text-taupe-dark block mb-3">
-              VELOIZ STUDIOS HEADQUARTERS • VISIT & ACCESS
+              THE JUMEIRAH ATELIER • VISIT & ACCESS
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl text-espresso font-normal leading-[1.08] tracking-tight">
               We&apos;d love to welcome you.
@@ -25,7 +25,7 @@ export function Location() {
           </div>
           <div className="flex flex-col md:items-end gap-3 shrink-0">
             <p className="text-sm text-espresso/75 font-sans max-w-xs md:text-right">
-              Visit our studio headquarters in Pune, Maharashtra. Connect with our team for consultations, private bookings, and inquiries.
+              Experience our serene sanctuary nestled along Al Wasl Road in Jumeirah, Dubai. Connect with our concierge for bespoke appointments and private consultations.
             </p>
             <Badge variant="demo" className="text-[11px]">
               {siteConfig.disclaimers.contact}
@@ -54,7 +54,7 @@ export function Location() {
                 <MapPin className="w-4 h-4 text-rose-dark shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-taupe-dark block">
-                    Headquarters Address
+                    Atelier Location
                   </span>
                   <p className="text-sm font-sans text-espresso mt-1 font-medium">
                     {siteConfig.contact.office.name}
@@ -73,7 +73,7 @@ export function Location() {
                 <div className="flex items-center gap-2 mb-3">
                   <Clock className="w-3.5 h-3.5 text-rose-dark shrink-0" aria-hidden="true" />
                   <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-taupe-dark">
-                    Studio & Inquiry Hours
+                    Atelier & Appointment Hours
                   </span>
                 </div>
                 <div className="space-y-2">
@@ -90,7 +90,7 @@ export function Location() {
               <div className="pt-6 space-y-3.5 text-xs sm:text-sm font-sans text-espresso">
                 <div className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-rose-dark shrink-0" aria-hidden="true" />
-                  <span className="text-espresso/75">Phone:</span>
+                  <span className="text-espresso/75">Concierge:</span>
                   <a
                     href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
                     className="font-medium hover:text-rose-dark transition-colors"
@@ -154,7 +154,7 @@ export function Location() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-mono text-taupe-dark">
-                    {siteConfig.contact.office.city}, {siteConfig.contact.office.pincode}
+                    Jumeirah, Dubai
                   </span>
                 </div>
               </div>
@@ -162,7 +162,7 @@ export function Location() {
               {/* Interactive Iframe */}
               <div className="relative flex-1 w-full h-full min-h-[300px]">
                 <iframe
-                  title="Veloiz Studios Office Location Map"
+                  title="Bella Beauty Studio Jumeirah Dubai Map"
                   src={siteConfig.contact.office.mapEmbedUrl}
                   width="100%"
                   height="100%"
@@ -196,7 +196,7 @@ export function Location() {
             <div className="relative aspect-[21/7] w-full overflow-hidden rounded-[1px] bg-beige shadow-xs border border-beige-dark">
               <Image
                 src="/images/location-mood.jpg"
-                alt="Veloiz Studios Creative Headquarters Interior"
+                alt="Bella Beauty Studio Jumeirah Sanctuary Interior"
                 fill
                 sizes="(max-width: 1024px) 100vw, 680px"
                 className="object-cover object-center"
@@ -204,7 +204,7 @@ export function Location() {
               <div className="absolute inset-0 bg-espresso/30" />
               <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 bg-ivory/90 backdrop-blur-xs px-3.5 py-1.5 border border-beige">
                 <span className="font-serif italic text-xs sm:text-sm text-espresso">
-                  Veloiz Studios • Creative Headquarters & Design Atelier
+                  Bella Beauty Studio • Jumeirah Atelier & Private Sanctuary
                 </span>
               </div>
             </div>

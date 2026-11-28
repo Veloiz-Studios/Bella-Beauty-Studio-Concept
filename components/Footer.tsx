@@ -21,13 +21,13 @@ export function Footer() {
   const socialLinks = [
     {
       name: "Instagram",
-      handle: "@bellabeautystudio.demo",
+      handle: siteConfig.contact.instagramHandle,
       href: siteConfig.contact.instagramUrl,
       icon: Instagram,
     },
     {
       name: "WhatsApp Concierge",
-      handle: "+971 4 300 0000",
+      handle: siteConfig.contact.phoneDisplay,
       href: siteConfig.contact.whatsappNumber
         ? `https://wa.me/${siteConfig.contact.whatsappNumber.replace(/[^0-9]/g, "")}`
         : "#booking",
@@ -35,7 +35,7 @@ export function Footer() {
     },
     {
       name: "Concierge Email",
-      handle: "concierge@bellabeauty.demo",
+      handle: siteConfig.contact.email,
       href: `mailto:${siteConfig.contact.email}`,
       icon: Mail,
     },
@@ -128,7 +128,7 @@ export function Footer() {
 
             <div className="mt-6 pt-4 border-t border-espresso-light/30 flex items-center gap-2 text-[11px] text-cream/60 font-sans">
               <MapPin className="w-3.5 h-3.5 text-rose shrink-0" />
-              <span>Al Wasl Road, Jumeirah District, Dubai, UAE</span>
+              <span>{siteConfig.contact.office.full}</span>
             </div>
           </div>
 

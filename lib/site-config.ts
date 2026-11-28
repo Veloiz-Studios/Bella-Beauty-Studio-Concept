@@ -35,26 +35,40 @@ export const siteConfig = {
     explore: { label: "Explore Our Services", href: "#services" },
   },
   contact: {
-    address: {
-      line1: "Al Wasl Road, Jumeirah",
-      city: "Dubai",
-      country: "United Arab Emirates",
-      full: "Al Wasl Road, Jumeirah, Dubai, UAE (Demo Location)",
+    office: {
+      name: "Veloiz Studios Headquarters",
+      city: "Pune",
+      region: "Maharashtra",
+      country: "India",
+      pincode: "411006",
+      full: "Pune, Maharashtra 411006, India",
+      coordinates: "18.5204° N, 73.8567° E",
+      mapEmbedUrl:
+        "https://maps.google.com/maps?q=Pune%2C%20Maharashtra%20411006%2C%20India&t=&z=14&ie=UTF8&iwloc=&output=embed",
+      directionsUrl:
+        "https://www.google.com/maps/dir/?api=1&destination=Pune,+Maharashtra+411006,+India",
     },
-    phone: "+971 4 300 0000",
-    phoneDisplay: "+971 4 300 0000",
-    email: "concierge@bellabeautystudio.demo",
-    instagramHandle: "@bellabeautystudio.demo",
-    instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com",
+    address: {
+      line1: "Veloiz Studios Design Studio",
+      city: "Pune",
+      region: "Maharashtra 411006",
+      country: "India",
+      full: "Pune, Maharashtra 411006, India",
+    },
+    phone: "+91 92723 76594",
+    phoneDisplay: "+91 92723 76594",
+    email: "moizshaikh.develops@gmail.com",
+    instagramHandle: "@veloizstudios",
+    instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/veloizstudios",
     directionsUrl:
       process.env.NEXT_PUBLIC_DIRECTIONS_URL ||
-      "https://maps.google.com/?q=Al+Wasl+Road+Jumeirah+Dubai+UAE",
-    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
+      "https://maps.google.com/?q=Pune%2C%20Maharashtra%20411006%2C%20India",
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919272376594",
   },
   hours: [
-    { days: "Monday – Thursday", hours: "10:00 AM – 8:00 PM" },
-    { days: "Friday", hours: "2:00 PM – 9:00 PM" },
-    { days: "Saturday – Sunday", hours: "10:00 AM – 8:00 PM" },
+    { days: "Monday – Friday", hours: "10:00 AM – 7:00 PM" },
+    { days: "Saturday", hours: "10:00 AM – 5:00 PM" },
+    { days: "Sunday", hours: "By Private Appointment" },
   ] as BusinessHours[],
   disclaimers: {
     concept:
@@ -63,10 +77,10 @@ export const siteConfig = {
     testimonials:
       "Sample testimonial — replace with an authentic client review before publication.",
     imagery: "Illustrative imagery; not actual Bella client results.",
-    location: "Demo location, not a real salon.",
-    hours: "Sample opening hours; illustrative only.",
-    contact: "Demo contact details",
+    location: "Official Office Location: Pune, Maharashtra, India.",
+    hours: "Studio opening hours; visits by appointment.",
+    contact: "Veloiz Studios Office Contact",
     demoMode:
-      "Demo mode: WhatsApp isn't connected yet. Add the salon's real WhatsApp number to enable direct enquiries.",
+      "Demo mode: WhatsApp isn't connected yet. Add the real WhatsApp number to enable direct enquiries.",
   },
 };

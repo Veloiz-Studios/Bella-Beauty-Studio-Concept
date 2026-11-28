@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream: #F5EDE5;
+  --color-rose: #D9B7AD;
+  --color-rose-light: #EAD7D0;
+  --color-rose-dark: #C89F93;
+  --color-espresso: #382C29;
+  --color-espresso-light: #4E3E3A;
+  --color-ivory: #FFFFFF;
+  --color-taupe: #A99A90;
+  --color-taupe-dark: #7A6C63;
+  --color-beige: #EAE0D7;
+  --color-beige-dark: #DACDC1;
+  
+  --header-height: 80px;
+}
+
+html {
+  scroll-behavior: smooth;
+  color: var(--color-espresso);
+  background-color: var(--color-cream);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "salt", "liga";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  position: relative;
+}
+
+/* Fixed High-Resolution Calacatta / Travertine Marble Backdrop */
+.marble-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+  background-image: 
+    radial-gradient(ellipse at 25% 15%, rgba(217, 183, 173, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(200, 159, 147, 0.14) 0%, transparent 60%),
+    url("/images/marble-texture.jpg");
+  background-size: cover, cover, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.38;
+  filter: contrast(115%) brightness(102%);
+}
+
+/* Subtle editorial paper grain texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.02;
+  z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Accessible Anchor Scrolling with Sticky Header Offset */
+section[id],
+div[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+/* Accessible focus visible styling */
+:focus-visible {
+  outline: 2px solid var(--color-espresso);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-beige-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-taupe);
+}
+
+/* Tactile Marble Slab Panel */
+.marble-slab {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.90), rgba(245, 237, 229, 0.90)), url("/images/marble-texture.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Editorial crosshair corner decor */
+.editorial-crosshair {
+  position: relative;
+}
+.editorial-crosshair::before {
+  content: "+";
+  position: absolute;
+  top: -8px;
+  left: -6px;
+  font-size: 14px;
+  color: var(--color-rose);
+  font-family: monospace;
+  opacity: 0.6;
+}
+.editorial-crosshair::after {
+  content: "+";
+  position: absolute;
+  bottom: -8px;
+  right: -6px;
+  font-size: 14px;
+  color: var(--color-rose);
+  font-family: monospace;
+  opacity: 0.6;
+}
+
+/* Arch mask for curated photography */
+.arch-frame {
+  border-radius: 240px 240px 4px 4px;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

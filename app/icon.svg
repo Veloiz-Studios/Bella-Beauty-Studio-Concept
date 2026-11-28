@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="4" fill="#382C29" />
+  <circle cx="24" cy="8" r="2.5" fill="#D9B7AD" />
+  <text x="16" y="23" font-family="'Cormorant Garamond', Georgia, serif" font-size="20" font-weight="600" fill="#F5EDE5" text-anchor="middle">B</text>
+</svg>

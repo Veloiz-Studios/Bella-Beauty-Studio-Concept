@@ -1,21 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { BookingProvider } from "@/context/BookingContext";
 import "./globals.css";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://bella-beauty-studio.demo.veloiz.com";
@@ -81,7 +66,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="bg-cream text-espresso antialiased selection:bg-rose selection:text-espresso relative">
         {/* Fixed Luxury Calacatta Marble Backdrop */}
         <div className="marble-backdrop" aria-hidden="true" />
@@ -89,10 +82,12 @@ export default function RootLayout({
         {/* Accessible Skip to Main Content Link */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-espresso focus:text-ivory focus:outline-2 focus:outline-rose focus:rounded-[2px] font-sans text-xs uppercase tracking-widest"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[100] px-4 py-2 bg-espresso text-ivory text-xs uppercase tracking-widest font-sans rounded-xs shadow-md"
         >
           Skip to main content
         </a>
+
+        {/* Context-wrapped application */}
         <BookingProvider>{children}</BookingProvider>
       </body>
     </html>

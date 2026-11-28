@@ -75,7 +75,7 @@ export const siteConfig = {
       "Concept website by Veloiz Studios. Business details, services, pricing, testimonials and imagery are illustrative.",
     pricing: "Prices shown are fictional and illustrative for this concept.",
     testimonials:
-      "Sample testimonial — replace with an authentic client review before publication.",
+      "Sample testimonials — replace with authentic client reviews before publication.",
     imagery: "Illustrative imagery; not actual Bella client results.",
     location: "Valet parking and private salon suites available.",
     hours: "Atelier opening hours; reservations recommended.",

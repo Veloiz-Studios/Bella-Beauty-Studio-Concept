@@ -246,11 +246,11 @@ export function Testimonials() {
             </h2>
           </div>
 
-          <div className="flex flex-col md:items-end gap-3 shrink-0">
+          <div className="flex flex-col md:items-end gap-3 max-w-md w-full">
             <p className="text-sm text-espresso/75 font-sans max-w-xs md:text-right">
               Reflections on personalized care, serene ambiance, and meticulous beauty craft.
             </p>
-            <Badge variant="demo" className="text-[11px]">
+            <Badge variant="demo" className="text-[10px] sm:text-[11px] max-w-full text-left md:text-right leading-relaxed">
               {siteConfig.disclaimers.testimonials}
             </Badge>
           </div>
@@ -275,7 +275,7 @@ export function Testimonials() {
           {row1Repeated.map((item, index) => (
             <div
               key={`${item.id}-${index}`}
-              className="w-[320px] sm:w-[380px] md:w-[420px] shrink-0 bg-ivory border border-beige-dark/80 p-7 sm:p-8 rounded-[1px] shadow-xs flex flex-col justify-between transition-all duration-300 hover:border-espresso hover:shadow-md group"
+              className="w-[290px] sm:w-[360px] md:w-[420px] shrink-0 bg-ivory border border-beige-dark/80 p-6 sm:p-8 rounded-[1px] shadow-xs flex flex-col justify-between transition-all duration-300 hover:border-espresso hover:shadow-md group"
             >
               <div>
                 <div className="flex items-center justify-between pb-4 mb-4 border-b border-beige text-xs font-mono text-rose-dark">
@@ -288,7 +288,7 @@ export function Testimonials() {
 
                 <Quote className="w-6 h-6 text-rose/50 mb-3" aria-hidden="true" />
 
-                <p className="font-serif italic text-base sm:text-lg text-espresso font-normal leading-relaxed line-clamp-3">
+                <p className="font-serif italic text-base sm:text-lg text-espresso font-normal leading-relaxed line-clamp-3 break-words">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
@@ -321,7 +321,7 @@ export function Testimonials() {
           {row2Repeated.map((item, index) => (
             <div
               key={`${item.id}-${index}`}
-              className="w-[320px] sm:w-[380px] md:w-[420px] shrink-0 bg-cream/40 border border-beige-dark/80 p-7 sm:p-8 rounded-[1px] shadow-xs flex flex-col justify-between transition-all duration-300 hover:border-espresso hover:shadow-md group"
+              className="w-[290px] sm:w-[360px] md:w-[420px] shrink-0 bg-cream/40 border border-beige-dark/80 p-6 sm:p-8 rounded-[1px] shadow-xs flex flex-col justify-between transition-all duration-300 hover:border-espresso hover:shadow-md group"
             >
               <div>
                 <div className="flex items-center justify-between pb-4 mb-4 border-b border-beige text-xs font-mono text-rose-dark">
@@ -334,7 +334,7 @@ export function Testimonials() {
 
                 <Quote className="w-6 h-6 text-rose/50 mb-3" aria-hidden="true" />
 
-                <p className="font-serif italic text-base sm:text-lg text-espresso font-normal leading-relaxed line-clamp-3">
+                <p className="font-serif italic text-base sm:text-lg text-espresso font-normal leading-relaxed line-clamp-3 break-words">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>

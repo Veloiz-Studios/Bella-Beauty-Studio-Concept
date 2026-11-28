@@ -148,15 +148,16 @@ export function Services() {
                     {service.description}
                   </p>
 
-                  {/* Mobile-only image preview */}
-                  <div className="mt-4 sm:hidden relative aspect-[16/9] w-full overflow-hidden rounded-[2px] bg-beige">
+                  {/* Mobile & Tablet image preview (visible on all screens below lg) */}
+                  <div className="mt-4 lg:hidden relative aspect-[16/9] sm:aspect-[21/9] sm:max-h-[240px] w-full overflow-hidden rounded-[2px] bg-beige border border-beige-dark/60 shadow-xs">
                     <Image
                       src={service.image}
                       alt={service.name}
                       fill
-                      sizes="100vw"
-                      className="object-cover"
+                      sizes="(max-width: 1023px) 100vw, 700px"
+                      className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-espresso/40 via-transparent to-transparent pointer-events-none" />
                   </div>
                 </div>
               );

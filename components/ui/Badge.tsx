@@ -8,7 +8,7 @@ interface BadgeProps {
 
 export function Badge({ children, variant = "demo", className = "" }: BadgeProps) {
   const baseStyles =
-    "inline-flex items-center px-2.5 py-0.5 text-[11px] font-sans font-medium uppercase tracking-wider rounded-sm transition-colors";
+    "inline-flex items-center px-2.5 py-1 text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-wider rounded-sm transition-colors max-w-full whitespace-normal break-words text-left leading-relaxed";
 
   const variantStyles = {
     demo: "bg-beige/70 text-espresso/80 border border-taupe/40",

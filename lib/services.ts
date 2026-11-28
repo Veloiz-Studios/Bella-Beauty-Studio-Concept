@@ -15,7 +15,7 @@ export const servicesData: ServiceItem[] = [
     name: "Hair Styling",
     category: "Hair & Blowouts",
     description:
-      "From refreshing haircuts to beautiful styling and treatments, discover a look that feels uniquely yours.",
+      "From bespoke haircuts to luminous blowouts and restorative hair rituals, tailored to accentuate your natural movement.",
     priceFromAED: 120,
     duration: "60–90 min",
     image: "/images/service-hair.jpg",
@@ -25,18 +25,18 @@ export const servicesData: ServiceItem[] = [
     name: "Skin & Facials",
     category: "Skincare",
     description:
-      "Enjoy personalised skincare and refreshing facial experiences designed around your skin.",
+      "Personalized cellular skincare, botanical masques, and sculpting facial rituals designed for radiant, lasting glow.",
     priceFromAED: 180,
     duration: "60 min",
     image: "/images/service-facials.jpg",
-    badge: "Popular",
+    badge: "Signature",
   },
   {
     id: "nail-care",
     name: "Nail Care",
     category: "Nails & Art",
     description:
-      "Beautiful manicures, pedicures and nail finishes for every occasion.",
+      "Understated linen manicures, restorative pedicures, and clean minimalist nail architecture using nourishing formulations.",
     priceFromAED: 90,
     duration: "45–60 min",
     image: "/images/service-nails.jpg",
@@ -46,7 +46,7 @@ export const servicesData: ServiceItem[] = [
     name: "Makeup",
     category: "Glam & Editorial",
     description:
-      "Professional makeup for celebrations, special events and unforgettable moments.",
+      "Editorial and event makeup artistry celebrating dewy, skin-first radiance and effortless elevated glamour.",
     priceFromAED: 250,
     duration: "60–75 min",
     image: "/images/service-makeup.jpg",
@@ -56,7 +56,7 @@ export const servicesData: ServiceItem[] = [
     name: "Brows & Lashes",
     category: "Lash & Brow Art",
     description:
-      "Enhance your natural features with carefully selected brow and lash services.",
+      "Bespoke brow architecture, micro-tinting, and natural lash lifts that delicately frame and illuminate the eyes.",
     priceFromAED: 80,
     duration: "30–45 min",
     image: "/images/service-brows.jpg",
@@ -66,7 +66,7 @@ export const servicesData: ServiceItem[] = [
     name: "Spa & Relaxation",
     category: "Wellness",
     description:
-      "Take a pause from the everyday with selected relaxation and self-care treatments.",
+      "Holistic aromatherapy, warmed basalt stones, and tension-releasing body rituals to calm the senses and restore balance.",
     priceFromAED: 200,
     duration: "60–90 min",
     image: "/images/service-spa.jpg",

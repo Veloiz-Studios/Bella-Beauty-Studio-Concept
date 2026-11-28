@@ -76,7 +76,7 @@ export function Services() {
         {/* Desktop & Laptop Split View: Fixed Sticky Lookbook + Scrolling Ledger */}
         <div className="mt-14 sm:mt-18 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           
-          {/* Left: Fixed Lookbook Window (Remains sticky while menu options scroll) */}
+          {/* Left: Fixed Lookbook Window (Remains sticky while menu options scroll on laptop/desktop) */}
           <div className="hidden lg:block lg:col-span-5 relative self-stretch">
             <div className="sticky top-28 sm:top-32">
               <div className="relative aspect-[4/5] max-h-[calc(100vh-180px)] w-full overflow-hidden rounded-[2px] bg-beige shadow-lg border border-beige-dark">
@@ -91,32 +91,39 @@ export function Services() {
                 />
                 
                 {/* Overlay Vignette with Details */}
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent flex flex-col justify-end p-6 sm:p-8 text-cream">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-rose font-sans font-medium">
-                    {activeService.category}
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-cream font-normal mt-1">
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/30 to-transparent flex flex-col justify-end p-6 sm:p-8 text-cream">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] uppercase tracking-[0.28em] text-rose font-sans font-medium">
+                      {activeService.category}
+                    </span>
+                    <span className="text-[11px] font-mono text-cream/70">
+                      Plate N° {activeService.id.replace(/\D/g, "").padStart(2, "0") || "01"}
+                    </span>
+                  </div>
+                  
+                  <h3 className="font-serif text-3xl text-cream font-normal leading-tight">
                     {activeService.name}
                   </h3>
-                  <div className="mt-3 flex items-center justify-between pt-3 border-t border-cream/20 text-xs">
+
+                  <div className="mt-4 flex items-center justify-between pt-3.5 border-t border-cream/20 text-xs">
                     <span className="flex items-center gap-1.5 font-sans text-cream/90">
                       <Clock className="w-3.5 h-3.5 text-rose" />
                       {activeService.duration}
                     </span>
-                    <span className="font-serif text-lg sm:text-xl text-cream">
+                    <span className="font-serif text-xl text-cream font-medium">
                       From AED {activeService.priceFromAED}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between text-xs text-taupe-dark font-sans">
+              <div className="mt-4 flex items-center justify-between text-xs text-taupe-dark font-sans px-1">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-dark animate-pulse" />
                   Scroll menu or hover to explore
                 </span>
                 <span className="font-mono text-rose-dark text-[11px]">
-                  Plate N° {activeService.id.replace(/\D/g, "").padStart(2, "0")}
+                  Bella Atelier • Dubai
                 </span>
               </div>
             </div>
@@ -135,45 +142,58 @@ export function Services() {
                   }}
                   data-service-id={service.id}
                   onMouseEnter={() => setActiveHoverId(service.id)}
-                  className={`py-8 transition-all duration-300 group cursor-pointer ${
+                  className={`py-8 sm:py-9 transition-all duration-300 group cursor-pointer ${
                     isSelected
-                      ? "bg-ivory/60 px-5 sm:px-6 -mx-5 sm:-mx-6 rounded-[2px] border-l-2 border-rose-dark shadow-xs"
-                      : "hover:bg-ivory/30 px-5 sm:px-6 -mx-5 sm:-mx-6 rounded-[2px]"
+                      ? "bg-ivory/70 px-5 sm:px-7 -mx-5 sm:-mx-7 rounded-[2px] border-l-2 border-rose-dark shadow-xs"
+                      : "hover:bg-ivory/35 px-5 sm:px-7 -mx-5 sm:-mx-7 rounded-[2px]"
                   }`}
                 >
+                  {/* Top Bar: Number, Title, Badge, Price, and Action */}
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
                     
                     {/* Title and Category */}
                     <div className="flex items-baseline gap-4 sm:gap-6">
-                      <span className="font-mono text-xs text-rose-dark min-w-[20px]">
+                      <span className="font-mono text-xs text-rose-dark min-w-[24px]">
                         0{index + 1}
                       </span>
                       <div>
                         <div className="flex items-center gap-3">
                           <h3
-                            className={`font-serif text-2xl sm:text-3xl font-normal transition-colors ${
+                            className={`font-serif text-2xl sm:text-3xl font-normal tracking-tight transition-colors duration-300 ${
                               isSelected ? "text-rose-dark" : "text-espresso group-hover:text-rose-dark"
                             }`}
                           >
                             {service.name}
                           </h3>
                           {service.badge && (
-                            <span className="text-[9px] uppercase tracking-widest bg-rose/20 text-espresso px-2 py-0.5 border border-rose/30">
+                            <span className="text-[9px] uppercase tracking-widest bg-rose/25 text-espresso px-2 py-0.5 border border-rose/40 font-medium">
                               {service.badge}
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-taupe-dark block mt-1">
-                          {service.category} • {service.duration}
-                        </span>
+                        <div className="flex items-center gap-2 mt-1.5">
+                          <span className="text-[11px] font-sans uppercase tracking-[0.22em] text-taupe-dark">
+                            {service.category}
+                          </span>
+                          <span className="text-beige-dark text-xs">•</span>
+                          <span className="flex items-center gap-1 text-[11px] font-sans text-espresso/70">
+                            <Clock className="w-3 h-3 text-rose-dark" />
+                            {service.duration}
+                          </span>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Price & Action */}
-                    <div className="flex items-center justify-between sm:justify-end gap-6 shrink-0 pt-2 sm:pt-0">
-                      <span className="font-serif text-xl sm:text-2xl text-espresso font-normal">
-                        AED {service.priceFromAED}
-                      </span>
+                    {/* Price & Action: Prominent & Elevated */}
+                    <div className="flex items-center justify-between sm:justify-end gap-5 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-beige/60">
+                      <div className="flex flex-col sm:items-end">
+                        <span className="text-[9px] uppercase tracking-[0.2em] font-sans text-taupe-dark leading-none">
+                          Starting From
+                        </span>
+                        <span className="font-serif text-2xl sm:text-[26px] text-espresso font-normal leading-tight mt-0.5">
+                          AED {service.priceFromAED}
+                        </span>
+                      </div>
 
                       <button
                         type="button"
@@ -181,31 +201,34 @@ export function Services() {
                           e.stopPropagation();
                           selectServiceAndScroll(service.id);
                         }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 border border-espresso text-xs font-sans uppercase tracking-widest text-espresso bg-transparent hover:bg-espresso hover:text-cream transition-all rounded-[1px] cursor-pointer"
-                        aria-label={`Select and book ${service.name}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 border border-espresso text-xs font-sans uppercase tracking-[0.2em] text-espresso bg-transparent hover:bg-espresso hover:text-cream transition-all duration-300 rounded-[1px] cursor-pointer shrink-0 shadow-2xs group-hover:border-rose-dark"
+                        aria-label={`Select and reserve ${service.name}`}
                       >
-                        <span>Reserve</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span className="font-medium">Reserve</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-rose-dark group-hover:text-cream" aria-hidden="true" />
                       </button>
                     </div>
 
                   </div>
 
-                  {/* Description */}
-                  <p className="mt-3 sm:ml-11 text-sm text-espresso/75 font-sans leading-relaxed max-w-xl">
+                  {/* Description with refined typography */}
+                  <p className="mt-3.5 sm:ml-12 text-sm sm:text-[14.5px] text-espresso/80 font-sans leading-relaxed max-w-xl">
                     {service.description}
                   </p>
 
                   {/* Mobile & Tablet image preview (visible on all screens below lg) */}
-                  <div className="mt-4 lg:hidden relative aspect-[16/9] sm:aspect-[21/9] sm:max-h-[240px] w-full overflow-hidden rounded-[2px] bg-beige border border-beige-dark/60 shadow-xs">
+                  <div className="mt-5 sm:ml-12 lg:hidden relative aspect-[16/9] sm:aspect-[21/9] sm:max-h-[240px] w-full overflow-hidden rounded-[2px] bg-beige border border-beige-dark/70 shadow-xs">
                     <Image
                       src={service.image}
                       alt={service.name}
                       fill
                       sizes="(max-width: 1023px) 100vw, 700px"
-                      className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+                      className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-espresso/40 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-espresso/45 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute bottom-3 left-3 bg-ivory/90 backdrop-blur-xs px-2.5 py-1 border border-beige text-[10px] font-sans uppercase tracking-wider text-espresso">
+                      {service.name} • {service.duration}
+                    </div>
                   </div>
                 </div>
               );
